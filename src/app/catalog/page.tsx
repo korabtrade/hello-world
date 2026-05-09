@@ -31,15 +31,17 @@ function CatalogContent() {
       );
     }
     if (priceRange[0] > 0 || priceRange[1] < 3000) {
+      const priceKey = selectedVolume === "10" ? "price10ml" : "price5ml";
       result = result.filter(
-        (p) => p.price5ml >= priceRange[0] && p.price5ml <= priceRange[1]
+        (p) => p[priceKey] >= priceRange[0] && p[priceKey] <= priceRange[1]
       );
     }
 
+    const priceKey = selectedVolume === "10" ? "price10ml" : "price5ml";
     if (sortBy === "price-asc") {
-      result = [...result].sort((a, b) => a.price5ml - b.price5ml);
+      result = [...result].sort((a, b) => a[priceKey] - b[priceKey]);
     } else if (sortBy === "price-desc") {
-      result = [...result].sort((a, b) => b.price5ml - a.price5ml);
+      result = [...result].sort((a, b) => b[priceKey] - a[priceKey]);
     } else if (sortBy === "name") {
       result = [...result].sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -84,7 +86,7 @@ function CatalogContent() {
             {filtered.length}{" "}
             {filtered.length === 1
               ? "аромат"
-              : filtered.length < 5
+              : filtered.length >= 2 && filtered.length <= 4
                 ? "аромата"
                 : "ароматов"}
           </p>

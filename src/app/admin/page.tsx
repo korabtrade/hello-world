@@ -13,16 +13,16 @@ import {
 } from "lucide-react";
 
 const suppliers = [
-  "Поставщик Альфа",
-  "Поставщик Бета",
-  "Поставщик Гамма",
-  "NichePerfume Group",
-  "FragranceWorld",
-  "ParfumExpress",
-  "AromaDistribution",
-  "LuxScent Supply",
-  "Eastern Fragrances",
-  "Premium Aromas",
+  { name: "Поставщик Альфа", count: 42 },
+  { name: "Поставщик Бета", count: 35 },
+  { name: "Поставщик Гамма", count: 28 },
+  { name: "NichePerfume Group", count: 56 },
+  { name: "FragranceWorld", count: 47 },
+  { name: "ParfumExpress", count: 31 },
+  { name: "AromaDistribution", count: 19 },
+  { name: "LuxScent Supply", count: 52 },
+  { name: "Eastern Fragrances", count: 38 },
+  { name: "Premium Aromas", count: 24 },
 ];
 
 export default function AdminPage() {
@@ -63,7 +63,7 @@ export default function AdminPage() {
         {[
           { label: "Товаров", value: products.length, color: "text-blue-600" },
           { label: "В наличии", value: products.filter((p) => p.inStock).length, color: "text-green-600" },
-          { label: "Поставщиков", value: suppliers.length, color: "text-purple-600" },
+          { label: "Поставщиков", value: String(suppliers.length), color: "text-purple-600" },
           { label: "Заказов (сегодня)", value: "24", color: "text-gold" },
         ].map((stat) => (
           <div
@@ -201,8 +201,7 @@ export default function AdminPage() {
           </div>
 
           <p className="text-sm text-warm-gray">
-            Последнее обновление: {new Date().toLocaleDateString("ru-RU")},{" "}
-            {new Date().toLocaleTimeString("ru-RU")}
+            Последнее обновление: 09.05.2026, 10:30:00
           </p>
         </div>
       )}
@@ -214,20 +213,20 @@ export default function AdminPage() {
             Товары из разных поставщиков строго разделены.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {suppliers.map((supplier, i) => (
+            {suppliers.map((supplier) => (
               <div
-                key={supplier}
+                key={supplier.name}
                 className="border border-cream-dark p-4 hover:border-gold transition-colors"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-sm">{supplier}</span>
+                  <span className="font-medium text-sm">{supplier.name}</span>
                   <span className="text-xs text-green-600">Активен</span>
                 </div>
                 <p className="text-xs text-warm-gray">
-                  Товаров: {Math.floor(Math.random() * 50) + 10}
+                  Товаров: {supplier.count}
                 </p>
                 <p className="text-xs text-warm-gray">
-                  Обновлён: {new Date().toLocaleDateString("ru-RU")}
+                  Обновлён: 09.05.2026
                 </p>
               </div>
             ))}

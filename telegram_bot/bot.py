@@ -81,7 +81,7 @@ async def post_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         await update.message.reply_text("У вас нет прав для публикации.")
         return
 
-    text = update.message.text.partition("/post")[2].strip()
+    text = " ".join(context.args) if context.args else ""
     if not text:
         await update.message.reply_text("Использование: /post <текст поста>")
         return
